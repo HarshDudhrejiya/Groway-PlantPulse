@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlantPulse · Operations</title>
+<link rel="stylesheet" href="/static/dashboard.css">
+<script defer src="/static/dashboard.js"></script>
+<script defer src="/static/csv-chart.js"></script>
+<script defer src="/static/operations.js"></script>
+</head>
+<body data-simulator="{{ 'on' if live else 'off' }}">
+<header><div class="wrap bar">
+<strong class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#55e5ba"/><path d="M5 21h7l4-11 7 20 4-12 3 3h5" stroke="#08251f" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>PlantPulse</strong>
+<nav><button class="active" data-tab="Overview">Overview</button><button data-tab="Readings">Readings</button><button data-tab="Imports">CSV import</button><button data-tab="Alerts">Alerts</button><button data-tab="Reports">Reports</button></nav>
+<div class="connection"><span id="live">Connecting</span><time id="clock"></time>
+<button id="bell" aria-label="Notification centre"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7M10 20q2 3 4 0"/></svg><span id="unread" hidden></span></button></div>
+</div></header>
+<dialog id="notifications" aria-labelledby="centre"><div class="row"><h2 id="centre">Notification centre</h2><button id="closeBell" aria-label="Close">✕</button></div>
+<p>New threshold breaches while this tab is open</p>
+<div class="tools"><button data-toggle-alarm aria-pressed="false">Enable alarm</button><button data-silence hidden>Silence alarm</button><button class="link" id="markRead">Mark all read</button></div>
+<p id="voiceState" role="status">Sound off · Visual alerts active</p>
+<div id="inbox"></div><button id="allAlerts" class="link">View delivery history →</button></dialog>
+<button id="toast" role="status" hidden></button>
+<main class="wrap">
+<div class="row heading"><div><small class="eyebrow">BIOGAS PLANT &nbsp; / &nbsp; {{ 'POSTGRESQL · LIVE SIMULATOR' if live else 'UNIT 01' }}</small><h1 id="title">Plant overview</h1></div>
+<div class="tools"><button id="refresh" aria-label="Refresh data" title="Refresh data">↻</button><button id="download"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Export CSV</button></div></div>
+<div class="alarmControls tools"><button data-toggle-alarm aria-pressed="false">Enable alarm</button><span id="alarmState" role="status">Sensor alarms · Sound off</span></div>
+<div id="ringing" class="row" hidden><strong id="alarmMessage" role="alert"></strong><button data-silence hidden>Silence alarm</button></div>
+<p id="error" role="alert" hidden></p>
+<section id="imports" hidden>
+<article><div class="row"><h2>Upload sensor logs</h2><a class="link" href="/api/v1/imports/sample">Download sample CSV ↓</a></div>
+<label id="drop" for="source"><strong id="filename">Drop a CSV here or browse files</strong><span>UTF-8 · Up to 1 MiB · 5,000 rows</span><input type="file" id="source" accept=".csv,text/csv"></label>
+<div class="row"><span id="uploadState" role="status">Choose a file to validate it before import.</span><button id="commit" class="primary" disabled>Import valid rows</button></div></article>
+<article id="csvChart" hidden>
+<div class="row"><h2>CSV trend</h2><button id="csvPng">↓ Download PNG</button></div>
+<p><small>Valid rows in this file, including duplicates · Times in IST</small></p>
+<div class="tools csvFilters">
+<label>Sensor<select id="csvSensor"></select></label>
+<label>Date (IST)<select id="csvDate"></select></label>
+</div>
+<div id="csvStats" class="statgrid" aria-live="polite"></div>
+<canvas id="csvPlot" role="img"></canvas>
+<small id="csvPoint"></small>
+</article>
+<article id="receipt" hidden><h2>Validation results</h2><div id="totals" class="statgrid"></div><div id="issues"></div></article>
+</section>
+<article id="exports" hidden><div class="row"><div><h2>Daily report</h2><small>IST calendar day · Today's figures are provisional</small></div><div class="tools"><input type="date" id="day" aria-label="Report date"><button data-export="pdf">↓ PDF</button><button data-export="xlsx" class="primary">↓ Excel</button></div></div><p id="exportState" role="status" hidden></p></article>
+<section id="overview">
+<div id="cards"></div>
+<div class="grid">
+<article><div class="row"><h2 id="chartTitle">Sensor trend</h2><div id="ranges">{% if live %}<button class="selected">Live</button>{% endif %}<button>1h</button><button>6h</button><button class="{{ '' if live else 'selected' }}">24h</button><button>48h</button></div></div>
+<div id="legend"></div><div id="plot"></div></article>
+<article><div class="row"><h2>Recent alerts</h2><button class="link" data-tab="Alerts">View all →</button></div><div id="feed"></div></article>
+</div>
+</section>
+<article id="listing"><div class="row tablebar"><h2 id="listTitle">Latest readings</h2>
+<div class="tools" id="filters"><input type="search" id="search" placeholder="Search sensor or equipment" aria-label="Search readings"><select aria-label="Metric" id="metric"><option value="">All metrics</option></select><select aria-label="Status" id="status"><option value="">All statuses</option><option>normal</option><option>high</option><option>low</option></select></div></div>
+<div id="records"></div><div class="row" id="pager"><span id="count"></span><div><button id="prev">Previous</button> <button id="next">Next</button></div></div></article>
+<footer id="foot"></footer>
+</main>
+</body></html>

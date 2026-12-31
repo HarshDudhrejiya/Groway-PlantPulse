@@ -1,0 +1,4 @@
+event_id,sensor_id,equipment_id,metric,value,unit,timestamp
+csv-001,PT-202,Compressor-02,pressure,2.1,bar,2026-01-01T08:00:00+05:30
+csv-002,PT-202,Compressor-02,pressure,3.45,bar,2026-01-01T08:05:00+05:30
+csv-003,PT-202,Compressor-02,pressure,offline,bar,2026-01-01T08:10:00+05:30

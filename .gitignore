@@ -1,0 +1,13 @@
+.venv/
+.env
+instance/
+__pycache__/
+.pytest_cache/
+*.zip
+*.log
+*.pyc
+.local/
+.ruff_cache/
+.vscode/
+/Interview-Notes.md
+/PostgreSQL-Guide.md
