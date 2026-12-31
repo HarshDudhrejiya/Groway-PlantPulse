@@ -1,19 +1,26 @@
 # Architecture and operational trade-offs
 
-```mermaid
-flowchart LR
-  Sensors[Simulator or device] -->|JSON| API[Flask + Pydantic]
-  Drop[CSV inbox] -->|Scheduled scan| Import[CSV parser + Pydantic]
-  UI[Dashboard] -->|CSV upload| Import
-  Import -->|Validated preview| UI
-  Import -->|same ingestion service| DB
-  API -->|one transaction| DB[(PostgreSQL or SQLite)]
-  UI -->|Filters and summaries| API
-  API -->|SSE update signals| UI
-  DB -->|pending alerts| Worker[APScheduler worker]
-  Worker -->|HTTP POST| Receiver[Webhook receiver]
-  Worker -->|delivery results and daily reports| DB
+## Workflow
+
+```text
+Simulator or device ── JSON ──────► Flask API ───────────┐
+                                                         │
+CSV inbox ── scheduled scan ─┐                           │
+                             ├──► CSV parser ── import ──┤
+Dashboard ── CSV upload ─────┘        │                  │
+    ▲                                 │                  ▼
+    └──────── validated preview ──────┘         Shared ingestion
+                                                         │
+                                              Reading + optional alert
+                                                         ▼
+                                                PostgreSQL / SQLite
+                                                         │
+                                                   Pending alerts
+                                                         ▼
+Webhook receiver ◄──────── HTTP POST ───────── APScheduler worker
 ```
+
+Pydantic validates both JSON and CSV readings. The dashboard requests filtered data and summaries from Flask and receives update signals through Server-Sent Events (SSE). The worker saves delivery results and daily reports in the same database.
 
 ## Workload and assumptions
 
