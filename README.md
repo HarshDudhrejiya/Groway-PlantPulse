@@ -2,7 +2,7 @@
 
 A Python service for ingesting industrial sensor logs, detecting threshold breaches and generating daily summaries. The example site is a simulated biogas plant. All measurements and limits are fictional and must never control real equipment.
 
-[Download the narrated walkthrough (3 min 20 s)](https://github.com/HarshDudhrejiya/Groway-PlantPulse/raw/refs/heads/main/PlantPulse-Voiceover.mp4?download=1) · [Transcript](docs/WALKTHROUGH.md) · [Architecture and workflow](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md)
+[Download the live simulator recording (MP4, 3 min 20 s)](https://github.com/HarshDudhrejiya/Groway-PlantPulse/raw/refs/heads/main/PlantPulse-Voiceover.mp4?download=1&v=live) · [Transcript](docs/WALKTHROUGH.md) · [Architecture and workflow](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md)
 
 ## Quick start
 
